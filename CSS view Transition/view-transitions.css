@@ -1,0 +1,139 @@
+@view-transition {
+   navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+   ::view-transition-old(root) {
+      animation: slide-out .5s ease forwards;
+   }
+
+   ::view-transition-new(root) {
+      animation: slide-in .5s ease forwards;
+   }
+
+   @keyframes slide-out {
+      to {
+         opacity: 0;
+         transform: translateX(-80px);
+      }
+   }
+
+   @keyframes slide-in {
+      from {
+         opacity: 0;
+         transform: translateX(80px);
+      }
+   }
+
+   .hero-image,
+   .about-image {
+      view-transition-name: featured;
+   }
+
+   ::view-transition-old(featured) {
+      animation: img-hero-out .5s cubic-bezier(.4, 0, .2, 1) both;
+   }
+
+   ::view-transition-new(featured) {
+      animation: img-hero-in .5s cubic-bezier(.4, 0, .2, 1) both;
+   }
+
+   @keyframes img-hero-out {
+      to {
+         opacity: 0;
+         transform: scale(.96);
+      }
+   }
+
+   @keyframes img-hero-in {
+      from {
+         opacity: 0;
+         transform: scale(1.03);
+      }
+   }
+
+   ::view-transition-old(card-1) {
+      animation: project-card-out .4s cubic-bezier(.4, 0, .2, 1) both;
+   }
+
+   ::view-transition-new(card-1) {
+      animation: project-card-in .4s cubic-bezier(.4, 0, .2, 1) both;
+   }
+
+   ::view-transition-old(card-2) {
+      animation: project-card-out .4s .07s cubic-bezier(.4, 0, .2, 1) both;
+   }
+
+   ::view-transition-new(card-2) {
+      animation: project-card-in .4s .07s cubic-bezier(.4, 0, .2, 1) both;
+   }
+
+   ::view-transition-old(card-3) {
+      animation: project-card-out .4s .14s cubic-bezier(.4, 0, .2, 1) both;
+   }
+
+   ::view-transition-new(card-3) {
+      animation: project-card-in .4s .14s cubic-bezier(.4, 0, .2, 1) both;
+   }
+
+   @keyframes project-card-out {
+      to {
+         opacity: 0;
+         transform: scale(.95) translateY(-8px);
+      }
+   }
+
+   @keyframes project-card-in {
+      from {
+         opacity: 0;
+         transform: scale(.97) translateY(12px);
+      }
+   }
+
+   .pricing-detail {
+      view-transition-name: plan-panel;
+   }
+
+   ::view-transition-old(plan-panel) {
+      animation: overlay-panel-out .4s ease forwards;
+   }
+
+   ::view-transition-new(plan-panel) {
+      animation: overlay-panel-in .4s ease forwards;
+   }
+
+   @keyframes overlay-panel-out {
+      to {
+         opacity: 0;
+         transform: scale(.95);
+      }
+   }
+
+   @keyframes overlay-panel-in {
+      from {
+         opacity: 0;
+         transform: scale(1.05);
+      }
+   }
+
+   nav a.active::after {
+      view-transition-name: nav-indicator;
+   }
+
+   ::view-transition-old(nav-indicator) {
+      animation-duration: .2s;
+   }
+
+   ::view-transition-new(nav-indicator) {
+      animation-duration: .2s;
+   }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+   ::view-transition-old(*), 
+   ::view-transition-new(*) {
+      animation: none;
+   }
+}

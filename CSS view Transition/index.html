@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Nova Studio — Digital Craft</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">CSS<em>nippets</em></a>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════ HERO ══════════════════════════ -->
+  <section class="hero">
+
+    <div class="hero-content">
+      <!-- scroll-reveal applies CSS scroll-driven animation -->
+      <div class="eyebrow scroll-reveal">Creative Digital Studio</div>
+      <h1 class="scroll-reveal">Building<br><em>Digital</em><br>Experiences</h1>
+      <p class="scroll-reveal">We craft purposeful websites and interfaces using cutting-edge browser technology — built
+        to last, designed to feel.</p>
+
+      <div class="hero-meta scroll-reveal">
+        <div class="meta-item">
+          <div class="meta-num">48+</div>
+          <div class="meta-label">Projects shipped</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-num">6yr</div>
+          <div class="meta-label">Studio founded</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-num">100%</div>
+          <div class="meta-label">Client retention</div>
+        </div>
+      </div>
+
+      <a href="projects.html" class="btn scroll-reveal">Explore Projects</a>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image hero-scroll-item">
+        <img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=800&q=80" alt="Digital workspace"
+          loading="lazy">
+        <div class="hero-tag">EST. 2019</div>
+      </div>
+
+      <div class="hero-cards">
+        <div class="hero-mini-card scroll-reveal">
+          <div class="hmc-icon">⚡</div>
+          <div>
+            <div class="hmc-label">Performance</div>
+            <div class="hmc-sub">100 Lighthouse</div>
+          </div>
+        </div>
+        <div class="hero-mini-card scroll-reveal">
+          <div class="hmc-icon">✦</div>
+          <div>
+            <div class="hmc-label">Design-led</div>
+            <div class="hmc-sub">Pixel perfect</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════ PRICING ══════════════════════════ -->
+  <section class="pricing-section">
+
+    <div class="pricing-header scroll-reveal">
+      <div class="eyebrow">Simple pricing</div>
+      <h2>Plans for every <em>scale</em></h2>
+      <p>Start free and upgrade as you grow. No hidden fees, no lock-in.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- Plan 1: Starter -->
+      <div class="pricing-card scroll-reveal" onclick="openPlan('starter')" role="button" tabindex="0">
+        <div class="plan-head">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price"><sup>₹</sup>0<span>/mo</span></div>
+          <div class="plan-tagline">Perfect for side projects and getting started.</div>
+        </div>
+        <div class="plan-body">
+          <ul class="plan-features">
+            <li>3 projects</li>
+            <li>5 GB storage</li>
+            <li>Community support</li>
+            <li>Basic analytics</li>
+            <li class="off">Custom domains</li>
+            <li class="off">Team seats</li>
+          </ul>
+          <button class="plan-cta" onclick="event.stopPropagation(); openPlan('starter')">Get started free</button>
+        </div>
+      </div>
+
+      <!-- Plan 2: Pro (featured) -->
+      <div class="pricing-card featured scroll-reveal" onclick="openPlan('pro')" role="button" tabindex="0">
+        <div class="plan-badge">Popular</div>
+        <div class="plan-head">
+          <div class="plan-name">Pro</div>
+          <div class="plan-price"><sup>₹</sup>999<span>/mo</span></div>
+          <div class="plan-tagline">For professionals who ship fast and need more.</div>
+        </div>
+        <div class="plan-body">
+          <ul class="plan-features">
+            <li>Unlimited projects</li>
+            <li>100 GB storage</li>
+            <li>Priority support</li>
+            <li>Advanced analytics</li>
+            <li>Custom domains</li>
+            <li class="off">Team seats</li>
+          </ul>
+          <button class="plan-cta primary" onclick="event.stopPropagation(); openPlan('pro')">Start Pro trial</button>
+        </div>
+      </div>
+
+      <!-- Plan 3: Scale -->
+      <div class="pricing-card scroll-reveal" onclick="openPlan('scale')" role="button" tabindex="0">
+        <div class="plan-head">
+          <div class="plan-name">Scale</div>
+          <div class="plan-price"><sup>₹</sup>3,999<span>/mo</span></div>
+          <div class="plan-tagline">For growing teams with serious workloads.</div>
+        </div>
+        <div class="plan-body">
+          <ul class="plan-features">
+            <li>Unlimited everything</li>
+            <li>1 TB storage</li>
+            <li>Dedicated support</li>
+            <li>Custom analytics</li>
+            <li>Custom domains</li>
+            <li>20 team seats</li>
+          </ul>
+          <button class="plan-cta" onclick="event.stopPropagation(); openPlan('scale')">Contact sales</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ PRICING DETAIL OVERLAY ══════════════════════════ -->
+  <div class="pricing-overlay" id="pricingOverlay" role="dialog" aria-modal="true">
+    <div class="pricing-overlay-bg" onclick="closePlan()"></div>
+    <div class="pricing-detail" id="pricingDetail">
+      <button class="pd-close" onclick="closePlan()" aria-label="Close">✕</button>
+
+      <div class="pd-head">
+        <div class="pd-plan-label" id="pdLabel"></div>
+        <div class="pd-price" id="pdPrice"></div>
+        <div class="pd-tagline" id="pdTagline"></div>
+      </div>
+
+      <div class="pd-body" id="pdBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ── Plan data ── */
+    const plans = {
+      starter: {
+        label: 'Starter Plan',
+        price: '<sup>₹</sup>0<span>/month</span>',
+        tagline: 'Everything you need to kick off a project. No credit card required.',
+        sections: [
+          {
+            title: 'What\'s included',
+            features: ['3 active projects', '5 GB storage', 'Community support', 'Basic analytics dashboard', 'SSL certificates', '99.5% uptime SLA']
+          },
+          {
+            title: 'Limits',
+            features: ['100 API calls/day', '1 custom domain (not included)', 'Email notifications only', 'No team collaboration']
+          }
+        ],
+        cta: { label: 'Get started free', style: 'primary' },
+        cta2: { label: 'View full comparison', style: 'outline' }
+      },
+      pro: {
+        label: 'Pro Plan',
+        price: '<sup>₹</sup>999<span>/month</span>',
+        tagline: 'Unlock the full toolset. Built for developers and designers who move fast.',
+        sections: [
+          {
+            title: 'Everything in Starter, plus',
+            features: ['Unlimited projects', '100 GB storage', 'Priority email & chat support', 'Advanced analytics', 'Unlimited custom domains', '99.9% uptime SLA']
+          },
+          {
+            title: 'Developer tools',
+            features: ['50K API calls/day', 'Slack integration', 'CSV / JSON export', 'Audit trail (30 days)', 'Webhook support', 'Deploy previews']
+          }
+        ],
+        cta: { label: 'Start 14-day free trial', style: 'primary' },
+        cta2: { label: 'Talk to sales', style: 'outline' }
+      },
+      scale: {
+        label: 'Scale Plan',
+        price: '<sup>₹</sup>3,999<span>/month</span>',
+        tagline: 'Enterprise-grade infrastructure with the simplicity of a SaaS product.',
+        sections: [
+          {
+            title: 'Everything in Pro, plus',
+            features: ['Unlimited everything', '1 TB storage', 'Dedicated account manager', 'Custom SLA agreement', '99.99% uptime SLA', 'Priority phone support']
+          },
+          {
+            title: 'Security & compliance',
+            features: ['SSO / SAML 2.0', 'Audit logs (unlimited)', 'Custom contracts', 'Data residency options', 'GDPR & SOC2 ready', '20 team seats included']
+          }
+        ],
+        cta: { label: 'Contact sales', style: 'primary' },
+        cta2: { label: 'Request a demo', style: 'outline' }
+      }
+    };
+
+    function openPlan(id) {
+      const p = plans[id];
+      const overlay = document.getElementById('pricingOverlay');
+
+      const run = () => {
+        document.getElementById('pdLabel').textContent = p.label;
+        document.getElementById('pdPrice').innerHTML = p.price;
+        document.getElementById('pdTagline').textContent = p.tagline;
+
+        let bodyHTML = '';
+        p.sections.forEach(sec => {
+          bodyHTML += `<div class="pd-section-title">${sec.title}</div>
+        <ul class="pd-features">
+          ${sec.features.map(f => `<li>${f}</li>`).join('')}
+        </ul>`;
+        });
+        bodyHTML += `
+      <button class="pd-cta ${p.cta.style}" onclick="closePlan()">${p.cta.label}</button>
+      <button class="pd-cta ${p.cta2.style}" onclick="closePlan()">${p.cta2.label}</button>`;
+        document.getElementById('pdBody').innerHTML = bodyHTML;
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      if (document.startViewTransition) {
+        document.startViewTransition(run);
+      } else { run(); }
+    }
+
+    function closePlan() {
+      const overlay = document.getElementById('pricingOverlay');
+      const run = () => {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      if (document.startViewTransition) {
+        document.startViewTransition(run);
+      } else { run(); }
+    }
+
+    /* Keyboard support for pricing cards */
+    document.querySelectorAll('.pricing-card').forEach(card => {
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') card.click();
+      });
+    });
+
+    /* Escape key closes overlays */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closePlan();
+      }
+    });
+  </script>
+
+</body>
+
+</html>
